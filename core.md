@@ -29,7 +29,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/internal/engine/core"
 - [func WidthF\(\) float32](<#WidthF>)
 - [func Window\(\) \*sdl.Window](<#Window>)
 - [type Opt](<#Opt>)
-  - [func Options\(\) Opt](<#Options>)
+  - [func Options\(\) \*Opt](<#Options>)
   - [func \(self \*Opt\) Load\(path string\) error](<#Opt.Load>)
   - [func \(self \*Opt\) Save\(path string\) error](<#Opt.Save>)
 
@@ -242,7 +242,7 @@ type Opt struct {
 ### func Options
 
 ```go
-func Options() Opt
+func Options() *Opt
 ```
 
 
