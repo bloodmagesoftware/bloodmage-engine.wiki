@@ -8,6 +8,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/internal/engine/level"
 
 ## Index
 
+- [Variables](<#variables>)
 - [func Collision\(x int, y int\) bool](<#Collision>)
 - [func CollisionF\(x float32, y float32\) bool](<#CollisionF>)
 - [func Height\(\) int](<#Height>)
@@ -17,6 +18,14 @@ import "github.com/bloodmagesoftware/bloodmage-engine/internal/engine/level"
 - [func Width\(\) int](<#Width>)
 - [func Width32\(\) int32](<#Width32>)
 
+
+## Variables
+
+<a name="CollisionRound"></a>
+
+```go
+var CollisionRound = float32(0.4921875)
+```
 
 <a name="Collision"></a>
 ## func Collision
