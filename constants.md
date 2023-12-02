@@ -3,7 +3,7 @@
 # constants
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/internal/engine/constants"
+import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/constants"
 ```
 
 ## Index

@@ -3,7 +3,7 @@
 # level
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/internal/engine/level"
+import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/level"
 ```
 
 ## Index

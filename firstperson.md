@@ -3,7 +3,7 @@
 # firstperson
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/internal/engine/firstperson"
+import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/firstperson"
 ```
 
 ## Index

@@ -3,7 +3,7 @@
 # core
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/internal/engine/core"
+import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/core"
 ```
 
 ## Index
