@@ -17,6 +17,25 @@ import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/level"
 - [func Set\(level \*Level\)](<#Set>)
 - [func Width\(\) int](<#Width>)
 - [func Width32\(\) int32](<#Width32>)
+- [type Level](<#Level>)
+  - [func Load\(path string\) \(\*Level, error\)](<#Load>)
+  - [func New\(\) \*Level](<#New>)
+  - [func \(\*Level\) Descriptor\(\) \(\[\]byte, \[\]int\)](<#Level.Descriptor>)
+  - [func \(self \*Level\) Enlarge\(width int32, height int32\)](<#Level.Enlarge>)
+  - [func \(x \*Level\) GetCeilingTextures\(\) \[\]byte](<#Level.GetCeilingTextures>)
+  - [func \(x \*Level\) GetCollision\(\) \[\]byte](<#Level.GetCollision>)
+  - [func \(x \*Level\) GetFloorTextures\(\) \[\]byte](<#Level.GetFloorTextures>)
+  - [func \(x \*Level\) GetHeight\(\) int32](<#Level.GetHeight>)
+  - [func \(x \*Level\) GetWallTextures\(\) \[\]byte](<#Level.GetWallTextures>)
+  - [func \(x \*Level\) GetWidth\(\) int32](<#Level.GetWidth>)
+  - [func \(self \*Level\) InBounds\(x int, y int\) bool](<#Level.InBounds>)
+  - [func \(\*Level\) ProtoMessage\(\)](<#Level.ProtoMessage>)
+  - [func \(x \*Level\) ProtoReflect\(\) protoreflect.Message](<#Level.ProtoReflect>)
+  - [func \(x \*Level\) Reset\(\)](<#Level.Reset>)
+  - [func \(self \*Level\) Save\(path string\) error](<#Level.Save>)
+  - [func \(self \*Level\) SaveCollision\(x int, y int\) bool](<#Level.SaveCollision>)
+  - [func \(self \*Level\) SetCollision\(x int, y int, collision bool\)](<#Level.SetCollision>)
+  - [func \(x \*Level\) String\(\) string](<#Level.String>)
 
 
 ## Variables
@@ -25,6 +44,12 @@ import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/level"
 
 ```go
 var CollisionRound = float32(0.4921875)
+```
+
+<a name="File_pkg_engine_level_level_proto"></a>
+
+```go
+var File_pkg_engine_level_level_proto protoreflect.FileDescriptor
 ```
 
 <a name="Collision"></a>
@@ -95,6 +120,185 @@ func Width() int
 
 ```go
 func Width32() int32
+```
+
+
+
+<a name="Level"></a>
+## type Level
+
+
+
+```go
+type Level struct {
+    Width           int32  `protobuf:"varint,1,opt,name=width,proto3" json:"width,omitempty"`
+    Height          int32  `protobuf:"varint,2,opt,name=height,proto3" json:"height,omitempty"`
+    Collision       []byte `protobuf:"bytes,3,opt,name=collision,proto3" json:"collision,omitempty"`
+    FloorTextures   []byte `protobuf:"bytes,4,opt,name=floor_textures,json=floorTextures,proto3" json:"floor_textures,omitempty"`
+    WallTextures    []byte `protobuf:"bytes,5,opt,name=wall_textures,json=wallTextures,proto3" json:"wall_textures,omitempty"`
+    CeilingTextures []byte `protobuf:"bytes,6,opt,name=ceiling_textures,json=ceilingTextures,proto3" json:"ceiling_textures,omitempty"`
+    // contains filtered or unexported fields
+}
+```
+
+<a name="Load"></a>
+### func Load
+
+```go
+func Load(path string) (*Level, error)
+```
+
+
+
+<a name="New"></a>
+### func New
+
+```go
+func New() *Level
+```
+
+
+
+<a name="Level.Descriptor"></a>
+### func \(\*Level\) Descriptor
+
+```go
+func (*Level) Descriptor() ([]byte, []int)
+```
+
+Deprecated: Use Level.ProtoReflect.Descriptor instead.
+
+<a name="Level.Enlarge"></a>
+### func \(\*Level\) Enlarge
+
+```go
+func (self *Level) Enlarge(width int32, height int32)
+```
+
+Enlarge the level to the given width and height. If the level is already larger than the given width and height, this function does nothing. If the level is smaller than the given width and height, the level is enlarged to the given width and height. The new cells are filled with the value 0. The object is modified in place.
+
+<a name="Level.GetCeilingTextures"></a>
+### func \(\*Level\) GetCeilingTextures
+
+```go
+func (x *Level) GetCeilingTextures() []byte
+```
+
+
+
+<a name="Level.GetCollision"></a>
+### func \(\*Level\) GetCollision
+
+```go
+func (x *Level) GetCollision() []byte
+```
+
+
+
+<a name="Level.GetFloorTextures"></a>
+### func \(\*Level\) GetFloorTextures
+
+```go
+func (x *Level) GetFloorTextures() []byte
+```
+
+
+
+<a name="Level.GetHeight"></a>
+### func \(\*Level\) GetHeight
+
+```go
+func (x *Level) GetHeight() int32
+```
+
+
+
+<a name="Level.GetWallTextures"></a>
+### func \(\*Level\) GetWallTextures
+
+```go
+func (x *Level) GetWallTextures() []byte
+```
+
+
+
+<a name="Level.GetWidth"></a>
+### func \(\*Level\) GetWidth
+
+```go
+func (x *Level) GetWidth() int32
+```
+
+
+
+<a name="Level.InBounds"></a>
+### func \(\*Level\) InBounds
+
+```go
+func (self *Level) InBounds(x int, y int) bool
+```
+
+
+
+<a name="Level.ProtoMessage"></a>
+### func \(\*Level\) ProtoMessage
+
+```go
+func (*Level) ProtoMessage()
+```
+
+
+
+<a name="Level.ProtoReflect"></a>
+### func \(\*Level\) ProtoReflect
+
+```go
+func (x *Level) ProtoReflect() protoreflect.Message
+```
+
+
+
+<a name="Level.Reset"></a>
+### func \(\*Level\) Reset
+
+```go
+func (x *Level) Reset()
+```
+
+
+
+<a name="Level.Save"></a>
+### func \(\*Level\) Save
+
+```go
+func (self *Level) Save(path string) error
+```
+
+
+
+<a name="Level.SaveCollision"></a>
+### func \(\*Level\) SaveCollision
+
+```go
+func (self *Level) SaveCollision(x int, y int) bool
+```
+
+
+
+<a name="Level.SetCollision"></a>
+### func \(\*Level\) SetCollision
+
+```go
+func (self *Level) SetCollision(x int, y int, collision bool)
+```
+
+
+
+<a name="Level.String"></a>
+### func \(\*Level\) String
+
+```go
+func (x *Level) String() string
 ```
 
 
