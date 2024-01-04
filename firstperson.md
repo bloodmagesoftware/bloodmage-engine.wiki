@@ -3,7 +3,7 @@
 # firstperson
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/firstperson"
+import "github.com/bloodmagesoftware/bloodmage-engine/engine/firstperson"
 ```
 
 ## Index
@@ -14,7 +14,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/firstperson"
 - [func Init\(\)](<#Init>)
 - [func KeyDown\(key uint8\) bool](<#KeyDown>)
 - [func MovePlayer\(\)](<#MovePlayer>)
-- [func RenderViewport\(\)](<#RenderViewport>)
+- [func RenderViewport\(\) error](<#RenderViewport>)
 
 
 ## Constants
@@ -82,7 +82,7 @@ func MovePlayer()
 ## func RenderViewport
 
 ```go
-func RenderViewport()
+func RenderViewport() error
 ```
 
 

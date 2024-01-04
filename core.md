@@ -3,7 +3,7 @@
 # core
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/core"
+import "github.com/bloodmagesoftware/bloodmage-engine/engine/core"
 ```
 
 ## Index
@@ -231,10 +231,11 @@ Window returns the SDL window.
 
 ```go
 type Opt struct {
-    Vsync      bool      `yaml:"vsync"`
-    Fullscreen bool      `yaml:"fullscreen"`
-    PixelScale int32     `yaml:"pixel_scale"`
-    LogLevel   log.Level `yaml:"log_level"`
+    Vsync              bool      `yaml:"vsync"`
+    Fullscreen         bool      `yaml:"fullscreen"`
+    WindowedFullscreen bool      `yaml:"windowed_fullscreen"`
+    PixelScale         int32     `yaml:"pixel_scale"`
+    LogLevel           log.Level `yaml:"log_level"`
 }
 ```
 

@@ -3,7 +3,7 @@
 # topdown
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/topdown"
+import "github.com/bloodmagesoftware/bloodmage-engine/engine/topdown"
 ```
 
 ## Index

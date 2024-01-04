@@ -3,30 +3,34 @@
 # level
 
 ```go
-import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/level"
+import "github.com/bloodmagesoftware/bloodmage-engine/engine/level"
 ```
 
 ## Index
 
 - [Variables](<#variables>)
+- [func CeilingTexture\(\) \*sdl.Texture](<#CeilingTexture>)
 - [func Collision\(x int, y int\) bool](<#Collision>)
 - [func CollisionF\(x float32, y float32\) bool](<#CollisionF>)
+- [func FloorTexture\(\) \*sdl.Texture](<#FloorTexture>)
 - [func Height\(\) int](<#Height>)
 - [func Height32\(\) int32](<#Height32>)
 - [func InBounds\(x int, y int\) bool](<#InBounds>)
 - [func Set\(level \*Level\)](<#Set>)
+- [func WallTexture\(x int, y int\) \*textures.Texture](<#WallTexture>)
 - [func Width\(\) int](<#Width>)
 - [func Width32\(\) int32](<#Width32>)
 - [type Level](<#Level>)
   - [func Load\(path string\) \(\*Level, error\)](<#Load>)
   - [func New\(\) \*Level](<#New>)
+  - [func \(self \*Level\) CeilingTexture\(\) \*sdl.Texture](<#Level.CeilingTexture>)
   - [func \(\*Level\) Descriptor\(\) \(\[\]byte, \[\]int\)](<#Level.Descriptor>)
   - [func \(self \*Level\) Enlarge\(width int32, height int32\)](<#Level.Enlarge>)
-  - [func \(x \*Level\) GetCeilingTextures\(\) \[\]byte](<#Level.GetCeilingTextures>)
-  - [func \(x \*Level\) GetCollision\(\) \[\]byte](<#Level.GetCollision>)
-  - [func \(x \*Level\) GetFloorTextures\(\) \[\]byte](<#Level.GetFloorTextures>)
+  - [func \(self \*Level\) FloorTexture\(\) \*sdl.Texture](<#Level.FloorTexture>)
+  - [func \(x \*Level\) GetCeiling\(\) uint32](<#Level.GetCeiling>)
+  - [func \(x \*Level\) GetFloor\(\) uint32](<#Level.GetFloor>)
   - [func \(x \*Level\) GetHeight\(\) int32](<#Level.GetHeight>)
-  - [func \(x \*Level\) GetWallTextures\(\) \[\]byte](<#Level.GetWallTextures>)
+  - [func \(x \*Level\) GetWalls\(\) \[\]byte](<#Level.GetWalls>)
   - [func \(x \*Level\) GetWidth\(\) int32](<#Level.GetWidth>)
   - [func \(self \*Level\) InBounds\(x int, y int\) bool](<#Level.InBounds>)
   - [func \(\*Level\) ProtoMessage\(\)](<#Level.ProtoMessage>)
@@ -34,8 +38,8 @@ import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/level"
   - [func \(x \*Level\) Reset\(\)](<#Level.Reset>)
   - [func \(self \*Level\) Save\(path string\) error](<#Level.Save>)
   - [func \(self \*Level\) SaveCollision\(x int, y int\) bool](<#Level.SaveCollision>)
-  - [func \(self \*Level\) SetCollision\(x int, y int, collision bool\)](<#Level.SetCollision>)
   - [func \(x \*Level\) String\(\) string](<#Level.String>)
+  - [func \(self \*Level\) WallTexture\(x int, y int\) \*textures.Texture](<#Level.WallTexture>)
 
 
 ## Variables
@@ -46,11 +50,20 @@ import "github.com/bloodmagesoftware/bloodmage-engine/pkg/engine/level"
 var CollisionRound = float32(0.4921875)
 ```
 
-<a name="File_pkg_engine_level_level_proto"></a>
+<a name="File_engine_level_level_proto"></a>
 
 ```go
-var File_pkg_engine_level_level_proto protoreflect.FileDescriptor
+var File_engine_level_level_proto protoreflect.FileDescriptor
 ```
+
+<a name="CeilingTexture"></a>
+## func CeilingTexture
+
+```go
+func CeilingTexture() *sdl.Texture
+```
+
+
 
 <a name="Collision"></a>
 ## func Collision
@@ -66,6 +79,15 @@ func Collision(x int, y int) bool
 
 ```go
 func CollisionF(x float32, y float32) bool
+```
+
+
+
+<a name="FloorTexture"></a>
+## func FloorTexture
+
+```go
+func FloorTexture() *sdl.Texture
 ```
 
 
@@ -106,6 +128,15 @@ func Set(level *Level)
 
 
 
+<a name="WallTexture"></a>
+## func WallTexture
+
+```go
+func WallTexture(x int, y int) *textures.Texture
+```
+
+
+
 <a name="Width"></a>
 ## func Width
 
@@ -131,12 +162,11 @@ func Width32() int32
 
 ```go
 type Level struct {
-    Width           int32  `protobuf:"varint,1,opt,name=width,proto3" json:"width,omitempty"`
-    Height          int32  `protobuf:"varint,2,opt,name=height,proto3" json:"height,omitempty"`
-    Collision       []byte `protobuf:"bytes,3,opt,name=collision,proto3" json:"collision,omitempty"`
-    FloorTextures   []byte `protobuf:"bytes,4,opt,name=floor_textures,json=floorTextures,proto3" json:"floor_textures,omitempty"`
-    WallTextures    []byte `protobuf:"bytes,5,opt,name=wall_textures,json=wallTextures,proto3" json:"wall_textures,omitempty"`
-    CeilingTextures []byte `protobuf:"bytes,6,opt,name=ceiling_textures,json=ceilingTextures,proto3" json:"ceiling_textures,omitempty"`
+    Width   int32  `protobuf:"varint,1,opt,name=width,proto3" json:"width,omitempty"`
+    Height  int32  `protobuf:"varint,2,opt,name=height,proto3" json:"height,omitempty"`
+    Floor   uint32 `protobuf:"varint,3,opt,name=floor,proto3" json:"floor,omitempty"`
+    Ceiling uint32 `protobuf:"varint,4,opt,name=ceiling,proto3" json:"ceiling,omitempty"`
+    Walls   []byte `protobuf:"bytes,5,opt,name=walls,proto3" json:"walls,omitempty"`
     // contains filtered or unexported fields
 }
 ```
@@ -159,6 +189,15 @@ func New() *Level
 
 
 
+<a name="Level.CeilingTexture"></a>
+### func \(\*Level\) CeilingTexture
+
+```go
+func (self *Level) CeilingTexture() *sdl.Texture
+```
+
+
+
 <a name="Level.Descriptor"></a>
 ### func \(\*Level\) Descriptor
 
@@ -177,29 +216,29 @@ func (self *Level) Enlarge(width int32, height int32)
 
 Enlarge the level to the given width and height. If the level is already larger than the given width and height, this function does nothing. If the level is smaller than the given width and height, the level is enlarged to the given width and height. The new cells are filled with the value 0. The object is modified in place.
 
-<a name="Level.GetCeilingTextures"></a>
-### func \(\*Level\) GetCeilingTextures
+<a name="Level.FloorTexture"></a>
+### func \(\*Level\) FloorTexture
 
 ```go
-func (x *Level) GetCeilingTextures() []byte
+func (self *Level) FloorTexture() *sdl.Texture
 ```
 
 
 
-<a name="Level.GetCollision"></a>
-### func \(\*Level\) GetCollision
+<a name="Level.GetCeiling"></a>
+### func \(\*Level\) GetCeiling
 
 ```go
-func (x *Level) GetCollision() []byte
+func (x *Level) GetCeiling() uint32
 ```
 
 
 
-<a name="Level.GetFloorTextures"></a>
-### func \(\*Level\) GetFloorTextures
+<a name="Level.GetFloor"></a>
+### func \(\*Level\) GetFloor
 
 ```go
-func (x *Level) GetFloorTextures() []byte
+func (x *Level) GetFloor() uint32
 ```
 
 
@@ -213,11 +252,11 @@ func (x *Level) GetHeight() int32
 
 
 
-<a name="Level.GetWallTextures"></a>
-### func \(\*Level\) GetWallTextures
+<a name="Level.GetWalls"></a>
+### func \(\*Level\) GetWalls
 
 ```go
-func (x *Level) GetWallTextures() []byte
+func (x *Level) GetWalls() []byte
 ```
 
 
@@ -285,20 +324,20 @@ func (self *Level) SaveCollision(x int, y int) bool
 
 
 
-<a name="Level.SetCollision"></a>
-### func \(\*Level\) SetCollision
-
-```go
-func (self *Level) SetCollision(x int, y int, collision bool)
-```
-
-
-
 <a name="Level.String"></a>
 ### func \(\*Level\) String
 
 ```go
 func (x *Level) String() string
+```
+
+
+
+<a name="Level.WallTexture"></a>
+### func \(\*Level\) WallTexture
+
+```go
+func (self *Level) WallTexture(x int, y int) *textures.Texture
 ```
 
 
