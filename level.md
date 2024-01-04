@@ -38,6 +38,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/level"
   - [func \(x \*Level\) Reset\(\)](<#Level.Reset>)
   - [func \(self \*Level\) Save\(path string\) error](<#Level.Save>)
   - [func \(self \*Level\) SaveCollision\(x int, y int\) bool](<#Level.SaveCollision>)
+  - [func \(self \*Level\) SetWall\(x int, y int, wall byte\)](<#Level.SetWall>)
   - [func \(x \*Level\) String\(\) string](<#Level.String>)
   - [func \(self \*Level\) WallTexture\(x int, y int\) \*textures.Texture](<#Level.WallTexture>)
 
@@ -320,6 +321,15 @@ func (self *Level) Save(path string) error
 
 ```go
 func (self *Level) SaveCollision(x int, y int) bool
+```
+
+
+
+<a name="Level.SetWall"></a>
+### func \(\*Level\) SetWall
+
+```go
+func (self *Level) SetWall(x int, y int, wall byte)
 ```
 
 
