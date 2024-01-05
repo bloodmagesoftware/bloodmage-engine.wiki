@@ -11,6 +11,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/core"
 - [Variables](<#variables>)
 - [func CenterX\(\) int32](<#CenterX>)
 - [func CenterY\(\) int32](<#CenterY>)
+- [func FPS\(\) float32](<#FPS>)
 - [func HalfHeightF\(\) float32](<#HalfHeightF>)
 - [func HalfWidthF\(\) float32](<#HalfWidthF>)
 - [func Height\(\) int32](<#Height>)
@@ -70,6 +71,15 @@ func CenterY() int32
 ```
 
 CenterY returns the center of the window on the Y axis. This is equal to Height\(\) / 2.
+
+<a name="FPS"></a>
+## func FPS
+
+```go
+func FPS() float32
+```
+
+
 
 <a name="HalfHeightF"></a>
 ## func HalfHeightF

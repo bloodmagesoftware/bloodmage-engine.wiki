@@ -14,6 +14,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/textures"
   - [func DefaultTexture\(\) \*Texture](<#DefaultTexture>)
   - [func Get\(key Key\) \*Texture](<#Get>)
   - [func Register\(texturepath string, key Key\) \*Texture](<#Register>)
+  - [func Unregistered\(texturepath string\) \*Texture](<#Unregistered>)
   - [func \(self \*Texture\) Height\(\) int32](<#Texture.Height>)
   - [func \(t \*Texture\) Texture\(\) \(\*sdl.Texture, error\)](<#Texture.Texture>)
   - [func \(self \*Texture\) Width\(\) int32](<#Texture.Width>)
@@ -71,6 +72,15 @@ func Get(key Key) *Texture
 
 ```go
 func Register(texturepath string, key Key) *Texture
+```
+
+
+
+<a name="Unregistered"></a>
+### func Unregistered
+
+```go
+func Unregistered(texturepath string) *Texture
 ```
 
 
