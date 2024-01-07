@@ -111,7 +111,7 @@ func InBounds(x int, y int) bool
 func Set(level *Level)
 ```
 
-
+Set sets the current level.
 
 <a name="WallTexture"></a>
 ## func WallTexture
@@ -163,7 +163,7 @@ type Level struct {
 func Load(path string) (*Level, error)
 ```
 
-
+Load reads a level from the given path.
 
 <a name="New"></a>
 ### func New

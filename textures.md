@@ -73,7 +73,7 @@ func Get(key Key) *Texture
 func Register(texturepath string, key Key) *Texture
 ```
 
-
+Register adds a texture to the registry to be used later.
 
 <a name="Texture.Height"></a>
 ### func \(\*Texture\) Height
