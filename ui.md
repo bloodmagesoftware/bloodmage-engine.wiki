@@ -15,6 +15,15 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/ui"
   - [func \(b \*Button\) Clicked\(\) bool](<#Button.Clicked>)
   - [func \(b \*Button\) MouseOver\(\) bool](<#Button.MouseOver>)
   - [func \(b \*Button\) SetAttribute\(key, value string\) error](<#Button.SetAttribute>)
+- [type Document](<#Document>)
+  - [func Parse\(path string\) \(\*Document, error\)](<#Parse>)
+  - [func \(document \*Document\) Draw\(\) error](<#Document.Draw>)
+  - [func \(d \*Document\) GetButtonElementById\(id string\) \(\*Button, bool\)](<#Document.GetButtonElementById>)
+  - [func \(d \*Document\) GetElementById\(id string\) \(Element, bool\)](<#Document.GetElementById>)
+  - [func \(d \*Document\) GetImageElementById\(id string\) \(\*Image, bool\)](<#Document.GetImageElementById>)
+  - [func \(d \*Document\) GetListElementById\(id string\) \(\*List, bool\)](<#Document.GetListElementById>)
+  - [func \(d \*Document\) GetTextElementById\(id string\) \(\*Text, bool\)](<#Document.GetTextElementById>)
+  - [func \(d \*Document\) RootElement\(\) Element](<#Document.RootElement>)
 - [type Element](<#Element>)
   - [func CreateElement\(name string\) \(Element, error\)](<#CreateElement>)
 - [type Image](<#Image>)
@@ -102,6 +111,89 @@ func (b *Button) MouseOver() bool
 
 ```go
 func (b *Button) SetAttribute(key, value string) error
+```
+
+
+
+<a name="Document"></a>
+## type Document
+
+
+
+```go
+type Document struct {
+    // contains filtered or unexported fields
+}
+```
+
+<a name="Parse"></a>
+### func Parse
+
+```go
+func Parse(path string) (*Document, error)
+```
+
+
+
+<a name="Document.Draw"></a>
+### func \(\*Document\) Draw
+
+```go
+func (document *Document) Draw() error
+```
+
+
+
+<a name="Document.GetButtonElementById"></a>
+### func \(\*Document\) GetButtonElementById
+
+```go
+func (d *Document) GetButtonElementById(id string) (*Button, bool)
+```
+
+
+
+<a name="Document.GetElementById"></a>
+### func \(\*Document\) GetElementById
+
+```go
+func (d *Document) GetElementById(id string) (Element, bool)
+```
+
+
+
+<a name="Document.GetImageElementById"></a>
+### func \(\*Document\) GetImageElementById
+
+```go
+func (d *Document) GetImageElementById(id string) (*Image, bool)
+```
+
+
+
+<a name="Document.GetListElementById"></a>
+### func \(\*Document\) GetListElementById
+
+```go
+func (d *Document) GetListElementById(id string) (*List, bool)
+```
+
+
+
+<a name="Document.GetTextElementById"></a>
+### func \(\*Document\) GetTextElementById
+
+```go
+func (d *Document) GetTextElementById(id string) (*Text, bool)
+```
+
+
+
+<a name="Document.RootElement"></a>
+### func \(\*Document\) RootElement
+
+```go
+func (d *Document) RootElement() Element
 ```
 
 
