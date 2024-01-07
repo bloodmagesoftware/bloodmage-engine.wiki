@@ -9,8 +9,6 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/firstperson"
 ## Index
 
 - [Constants](<#constants>)
-- [Variables](<#variables>)
-- [func GetMouseInput\(\)](<#GetMouseInput>)
 - [func Init\(\)](<#Init>)
 - [func KeyDown\(key uint8\) bool](<#KeyDown>)
 - [func MovePlayer\(\)](<#MovePlayer>)
@@ -29,27 +27,6 @@ const (
     KeyRight   = sdl.SCANCODE_D
 )
 ```
-
-## Variables
-
-<a name="MouseX"></a>
-
-```go
-var (
-    MouseX      int32
-    MouseDeltaX int32
-    MouseState  uint32
-)
-```
-
-<a name="GetMouseInput"></a>
-## func GetMouseInput
-
-```go
-func GetMouseInput()
-```
-
-
 
 <a name="Init"></a>
 ## func Init

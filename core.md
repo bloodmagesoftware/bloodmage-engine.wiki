@@ -20,10 +20,12 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/core"
 - [func IsCursorLocked\(\) bool](<#IsCursorLocked>)
 - [func KeyStates\(\) \[\]uint8](<#KeyStates>)
 - [func LockCursor\(lock bool\)](<#LockCursor>)
+- [func NotifyCursorHover\(\)](<#NotifyCursorHover>)
 - [func OnResize\(f \*func\(\)\)](<#OnResize>)
 - [func Present\(\)](<#Present>)
 - [func Renderer\(\) \*sdl.Renderer](<#Renderer>)
 - [func Running\(\) bool](<#Running>)
+- [func ScreenRect\(\) \*sdl.Rect](<#ScreenRect>)
 - [func Start\(t string\)](<#Start>)
 - [func Stop\(\)](<#Stop>)
 - [func Width\(\) int32](<#Width>)
@@ -36,6 +38,23 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/core"
 
 
 ## Variables
+
+<a name="MouseX"></a>Mouse states.
+
+```go
+var (
+    // MouseX is the current X position of the mouse.
+    MouseX int32
+    // MouseY is the current Y position of the mouse.
+    MouseY int32
+    // MouseDeltaX is the change in X position of the mouse since the last frame.
+    MouseDeltaX int32
+    // MouseDeltaY is the change in Y position of the mouse since the last frame.
+    MouseDeltaY int32
+    // MouseState is the current state of the mouse.
+    MouseState uint32
+)
+```
 
 <a name="DeltaTime"></a>
 
@@ -153,6 +172,15 @@ func LockCursor(lock bool)
 
 LockCursor sets whether the cursor should be locked to the window or not.
 
+<a name="NotifyCursorHover"></a>
+## func NotifyCursorHover
+
+```go
+func NotifyCursorHover()
+```
+
+
+
 <a name="OnResize"></a>
 ## func OnResize
 
@@ -188,6 +216,15 @@ func Running() bool
 ```
 
 Running returns whether the game loop should continue or not. Use this to determine when to exit the game loop.
+
+<a name="ScreenRect"></a>
+## func ScreenRect
+
+```go
+func ScreenRect() *sdl.Rect
+```
+
+
 
 <a name="Start"></a>
 ## func Start

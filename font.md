@@ -6,7 +6,71 @@
 import "github.com/bloodmagesoftware/bloodmage-engine/engine/font"
 ```
 
+Package font is for dealing with ttf fonts in the ui.
+
+Call font.Init\(\) before using any other font function. Call font.Quit\(\) at the end of your game.
+
 ## Index
+
+- [func Default\(\) \(\*ttf.Font, error\)](<#Default>)
+- [func Get\(name string\) \(\*ttf.Font, error\)](<#Get>)
+- [func Init\(\) error](<#Init>)
+- [func Quit\(\)](<#Quit>)
+- [func Register\(fontPath string, name string\) error](<#Register>)
+- [func SetDefault\(name string\) error](<#SetDefault>)
+
+
+<a name="Default"></a>
+## func Default
+
+```go
+func Default() (*ttf.Font, error)
+```
+
+
+
+<a name="Get"></a>
+## func Get
+
+```go
+func Get(name string) (*ttf.Font, error)
+```
+
+
+
+<a name="Init"></a>
+## func Init
+
+```go
+func Init() error
+```
+
+
+
+<a name="Quit"></a>
+## func Quit
+
+```go
+func Quit()
+```
+
+Quit closes all loaded fonts. After calling this function you can no longer use any font functions before calling Init\(\) again.
+
+<a name="Register"></a>
+## func Register
+
+```go
+func Register(fontPath string, name string) error
+```
+
+
+
+<a name="SetDefault"></a>
+## func SetDefault
+
+```go
+func SetDefault(name string) error
+```
 
 
 

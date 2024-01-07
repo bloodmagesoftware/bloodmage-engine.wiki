@@ -5,4 +5,5 @@
 - [font](https://github.com/bloodmagesoftware/bloodmage-engine/wiki/font)
 - [level](https://github.com/bloodmagesoftware/bloodmage-engine/wiki/level)
 - [textures](https://github.com/bloodmagesoftware/bloodmage-engine/wiki/textures)
-- [topdown](https://github.com/bloodmagesoftware/bloodmage-engine/wiki/topdown)
+- [ui](https://github.com/bloodmagesoftware/bloodmage-engine/wiki/ui)
+- [utils](https://github.com/bloodmagesoftware/bloodmage-engine/wiki/utils)

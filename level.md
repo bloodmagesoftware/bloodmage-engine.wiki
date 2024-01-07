@@ -11,7 +11,6 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/level"
 - [Variables](<#variables>)
 - [func CeilingTexture\(\) \*sdl.Texture](<#CeilingTexture>)
 - [func Collision\(x int, y int\) bool](<#Collision>)
-- [func CollisionF\(x float32, y float32\) bool](<#CollisionF>)
 - [func FloorTexture\(\) \*sdl.Texture](<#FloorTexture>)
 - [func Height\(\) int](<#Height>)
 - [func Height32\(\) int32](<#Height32>)
@@ -45,12 +44,6 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/level"
 
 ## Variables
 
-<a name="CollisionRound"></a>
-
-```go
-var CollisionRound = float32(0.4921875)
-```
-
 <a name="File_engine_level_level_proto"></a>
 
 ```go
@@ -71,15 +64,6 @@ func CeilingTexture() *sdl.Texture
 
 ```go
 func Collision(x int, y int) bool
-```
-
-
-
-<a name="CollisionF"></a>
-## func CollisionF
-
-```go
-func CollisionF(x float32, y float32) bool
 ```
 
 
