@@ -9,6 +9,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/textures"
 ## Index
 
 - [func Color\(c uint32\) \(\*sdl.Texture, error\)](<#Color>)
+- [func Init\(\)](<#Init>)
 - [type Key](<#Key>)
 - [type Texture](<#Texture>)
   - [func DefaultTexture\(\) \*Texture](<#DefaultTexture>)
@@ -27,6 +28,15 @@ func Color(c uint32) (*sdl.Texture, error)
 ```
 
 
+
+<a name="Init"></a>
+## func Init
+
+```go
+func Init()
+```
+
+Init starts the texture garbage collector.
 
 <a name="Key"></a>
 ## type Key

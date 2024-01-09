@@ -24,6 +24,7 @@ import "github.com/bloodmagesoftware/bloodmage-engine/engine/core"
 - [func OnResize\(f \*func\(\)\)](<#OnResize>)
 - [func Present\(\)](<#Present>)
 - [func Renderer\(\) \*sdl.Renderer](<#Renderer>)
+- [func RunOnMainThread\(fn mainThreadFunc\)](<#RunOnMainThread>)
 - [func Running\(\) bool](<#Running>)
 - [func ScreenRect\(\) \*sdl.Rect](<#ScreenRect>)
 - [func Start\(t string\)](<#Start>)
@@ -207,6 +208,15 @@ func Renderer() *sdl.Renderer
 ```
 
 Renderer returns the SDL renderer.
+
+<a name="RunOnMainThread"></a>
+## func RunOnMainThread
+
+```go
+func RunOnMainThread(fn mainThreadFunc)
+```
+
+RunOnMainThread runs the given function on the main thread.
 
 <a name="Running"></a>
 ## func Running
